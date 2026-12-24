@@ -30,6 +30,8 @@ config = context.config
 
 # Fetch database URL and replace postgresql:// with postgresql+asyncpg:// if necessary
 database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    raise RuntimeError("DATABASE_URL must be set before running Alembic migrations.")
 if database_url and database_url.startswith("postgresql://"):
     database_url = database_url.replace("postgresql://", "postgresql+asyncpg://", 1)
 
