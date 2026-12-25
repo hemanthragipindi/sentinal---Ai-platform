@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from logging.config import fileConfig
 
 from sqlalchemy import pool
@@ -8,7 +9,7 @@ from alembic import context
 
 # Use backend/.env
 from dotenv import load_dotenv
-load_dotenv(".env")
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 # Import all models
 from app.database.models.base import Base
