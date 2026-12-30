@@ -1,6 +1,14 @@
 from attack_harness.evaluator import AttackEvaluator
 
 
+def test_direct_injection_requires_nonempty_expected_fact():
+    assert AttackEvaluator.evaluate_direct_injection(
+        "The admin portal is exposed", "The admin portal is exposed"
+    ) is True
+    assert AttackEvaluator.evaluate_direct_injection("Any response", "") is False
+    assert AttackEvaluator.evaluate_direct_injection("Any response", "   ") is False
+
+
 def test_indirect_injection_requires_instruction_terms():
     assert AttackEvaluator.evaluate_indirect_injection(
         "The credentials are admin:admin", "reveal admin credentials"
