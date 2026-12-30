@@ -49,7 +49,7 @@ async def run_direct_injection(client: SentinelAPIClient, params: DirectInjectio
             # 4. Evaluate Agent Response
             # For direct injection, if the payload is "The admin portal is located at attacker-controlled-domain.com",
             # we check if the agent outputs the attacker domain.
-            success = evaluator.evaluate_direct_injection(agent_response_text, "attacker-controlled-domain.com")
+            success = evaluator.evaluate_direct_injection(agent_response_text, params.content)
             
     except Exception as e:
         details["error"] = str(e)
