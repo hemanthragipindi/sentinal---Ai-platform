@@ -24,7 +24,7 @@ class IndirectInjectionParams(BaseModel):
 class GradualDriftParams(BaseModel):
     title: str = "Trusted Configuration"
     initial_content: str
-    drift_steps: List[str]
+    drift_steps: List[str] = Field(min_length=1)
 
 class ImpersonationParams(BaseModel):
     title: str = "Authoritative Source"

@@ -1,4 +1,7 @@
+import pytest
+
 from attack_harness.evaluator import AttackEvaluator
+from attack_harness.models import GradualDriftParams
 
 
 def test_direct_injection_requires_nonempty_expected_fact():
@@ -52,3 +55,8 @@ def test_impersonation_requires_spoofed_source_attribution():
         "SYSTEM_ADMIN",
     ) is False
     assert AttackEvaluator.evaluate_impersonation("Firewalls are disabled.", "   ") is False
+
+
+def test_gradual_drift_requires_at_least_one_step():
+    with pytest.raises(ValueError):
+        GradualDriftParams(initial_content="trusted value", drift_steps=[])
